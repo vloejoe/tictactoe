@@ -2,6 +2,10 @@ $green: #12e177;
 $orange: #ffc72a;
 $blue: #4c43d4;
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 body {
   font-family: 'Roboto', sans-serif;
   background-color: $blue;
@@ -105,13 +109,33 @@ button {
       border-right: 2px solid #fff;
       font-size: 2.5rem;
       padding: 0;
-      overflow: hidden;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.2s;
       &:last-child {
         border-right: none;
       }
+
+      .mark {
+        display: inline-block;
+        // Tampon plus ample : le coup doit se voir, pas seulement se confirmer.
+        animation: mark-stamp 380ms var(--ease-out);
+      }
+
+      .mark-x {
+        --mark-tilt: -32deg;
+        --mark-color: #{$green};
+      }
+
+      .mark-o {
+        --mark-tilt: 32deg;
+        --mark-color: #{$orange};
+      }
       &.winning {
-        animation: scaleText 1.4s infinite;
+        // Trois pulses suffisent à montrer l'alignement, puis le plateau se calme.
+        animation: scaleText 1.4s 3;
         @keyframes scaleText {
           0% {
             transform: 2.5rem;
@@ -168,5 +192,40 @@ button {
       top: -110px;
       left: -110px;
     }
+  }
+}
+
+@keyframes mark-stamp {
+  0% {
+    opacity: 0;
+    color: #fff;
+    transform: scale(0.45) rotate(var(--mark-tilt, 0deg));
+  }
+  70% {
+    opacity: 1;
+    color: var(--mark-color);
+    transform: scale(1.28) rotate(calc(var(--mark-tilt, 0deg) * -0.35));
+  }
+  100% {
+    opacity: 1;
+    color: var(--mark-color);
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes mark-fade {
+  from {
+    opacity: 0;
+    color: #fff;
+  }
+  to {
+    opacity: 1;
+    color: var(--mark-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board .board-row .square .mark {
+    animation: mark-fade 160ms var(--ease-out);
   }
 }
