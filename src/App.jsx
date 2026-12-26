@@ -77,7 +77,11 @@ function App() {
         New game
       </button>
       <History history={history} moveTo={moveTo} currentMove={currentMove} />
-      <p>React tictactoe game, by <a href='mailto:contact@alainjoelamvane.fr' className='text-orange'>ajamvane</a>. <br></br> Social media <a href='https://bento.me/ajamvane' className='text-green'>links</a></p>
+      <p className='credits'>
+        React tictactoe game, by <a href='https://github.com/vloejoe' className='text-orange'>ajamvane</a>. Contribution by <a href='https://github.com/mbela-imm' className='text-orange'>Joan Mbela</a>.
+        <br />
+        Social media <a href='https://bento.me/ajamvane' className='text-green'>links</a>
+      </p>
     <div className='bg-balls' />
     </div>
     

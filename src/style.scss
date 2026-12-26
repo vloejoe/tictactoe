@@ -30,6 +30,13 @@ button {
   align-items: center;
 }
 
+// Les crédits restent discrets pour ne pas concurrencer le plateau.
+.credits {
+  font-size: 0.7em;
+  text-align: center;
+  padding: 0 16px;
+}
+
 .text-green {
   color: $green;
 }
